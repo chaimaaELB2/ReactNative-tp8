@@ -1,0 +1,21 @@
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { useContext } from "react";
+import { AuthContext } from "../Context/AuthContext";
+import LoginScreen from "../Screens/LoginScreen";
+import AppDrawer from "./AppDrawer";
+const Stack = createNativeStackNavigator();
+export default function AppStack() {
+    const { user, loading } = useContext(AuthContext);
+    if (loading) return null;
+    return (
+        <NavigationContainer>
+            <Stack.Navigator screenOptions={{ headerShown: false }}>
+                {!user ? (
+                    <Stack.Screen name="Login" component={LoginScreen} />
+                ) : (
+                    <Stack.Screen name="App" component={AppDrawer} />
+                )}</Stack.Navigator>
+        </NavigationContainer>
+    );
+}
